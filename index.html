@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Brodera</title>
+    <meta name="theme-color" content="#007aff" />
+    <link rel="icon" type="image/png" href="./public/icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="./public/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./public/manifest.webmanifest" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #11181c;
+        --muted: #687076;
+        --surface: #f2f2f4;
+        --surface-2: #e6e6ea;
+        --border: #d4d4d8;
+        --bar: rgba(255, 255, 255, 0.85);
+        --accent: #007aff;
+        --danger: #ff3b30;
+        --success: #34c759;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #151718;
+          --text: #ecedee;
+          --muted: #9ba1a6;
+          --surface: #2c2c2e;
+          --surface-2: #3a3a3c;
+          --border: #48484a;
+          --bar: rgba(21, 23, 24, 0.85);
+          --accent: #0a84ff;
+          --danger: #ff453a;
+          --success: #30d158;
+        }
+      }
+      @media print {
+        :root {
+          --bg: #fff;
+          --text: #000;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <app-shell></app-shell>
+  </body>
+</html>

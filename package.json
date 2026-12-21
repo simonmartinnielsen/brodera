@@ -1,0 +1,29 @@
+{
+  "name": "brodera",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot scripts/serve.ts",
+    "build": "bun scripts/build.ts",
+    "preview": "bun run build && bun scripts/serve.ts --dist",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.sw.json",
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "test": "bun test src scripts",
+    "check": "bun run typecheck && bun run lint && bun run test",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.1",
+    "@types/bun": "latest",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "description": "Turn photos into cross-stitch patterns with DMC thread colours. Runs in the browser; designs stay on your device."
+}
