@@ -56,19 +56,20 @@ To regenerate the screenshots above: `SCREENSHOTS=1 bun run e2e e2e/screenshots.
 ## Deploy
 
 `dist/` is a plain static site and can be hosted anywhere that serves files over HTTPS.
-`public/_headers` sets the security headers (a strict Content Security Policy among them) for
-[Cloudflare Pages](https://pages.cloudflare.com); on another host, set the same headers there.
-Unknown paths must serve `index.html`, because the app has its own routes (Cloudflare Pages does this by default).
+`public/_headers` sets the security headers (a strict Content Security Policy among them);
+on a host that doesn't read `_headers`, set the same headers there.
+Unknown paths must serve `index.html`, because the app has its own routes.
 
-On Cloudflare Pages, connect the GitHub repository and use:
+On [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), `wrangler.jsonc` does both.
+Connect the GitHub repository and use:
 
-| Setting                | Value                                            |
-| ---------------------- | ------------------------------------------------ |
-| Build command          | `bun install --frozen-lockfile && bun run build` |
-| Build output directory | `dist`                                           |
-| Environment variable   | `BUN_VERSION` = `1.5.0`                          |
+| Setting              | Value                                            |
+| -------------------- | ------------------------------------------------ |
+| Build command        | `bun install --frozen-lockfile && bun run build` |
+| Deploy command       | `npx wrangler deploy`                            |
+| Environment variable | `BUN_VERSION` = `1.5.0`                          |
 
-Every push to `main` then deploys, and pull requests get preview URLs.
+Every push to `main` then deploys.
 
 ## Contributing
 
